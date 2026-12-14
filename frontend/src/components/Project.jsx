@@ -240,7 +240,7 @@ const Project = ({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium transition-colors"
             >
-              <span>Live Demo</span>
+              <span>Live</span>
               <HiExternalLink className="w-3.5 h-3.5" />
             </a>
           )}
