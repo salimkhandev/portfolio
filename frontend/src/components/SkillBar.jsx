@@ -258,7 +258,7 @@ const Skills = () => {
                       {/* Topics List - centered below each item */}
                       {expandedSkill === skillKey && skill.topics?.length > 0 && (
                         <div
-                          className="absolute w-44 sm:w-72 md:w-80 px-2 pointer-events-auto transition-all duration-300 ease-out left-1/2 transform -translate-x-1/2"
+                          className="absolute w-40 sm:w-72 md:w-80 max-w-[calc(100vw-2rem)] px-2 pointer-events-auto transition-all duration-300 ease-out left-1/2 transform -translate-x-1/2"
                           style={{
                             position: 'absolute',
                             top: '100%',
