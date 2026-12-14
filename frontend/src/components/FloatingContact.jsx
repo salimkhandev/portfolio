@@ -27,7 +27,7 @@ const FloatingContact = () => {
     },
     {
       icon: faWhatsapp,
-      href: "https://wa.me/923201970649",
+      href: "https://wa.me/923201970604",
       color: "hover:text-green-400",
       label: "WhatsApp",
     },
