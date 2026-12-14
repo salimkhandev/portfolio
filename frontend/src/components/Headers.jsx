@@ -68,29 +68,29 @@ const Header = () => {
           : "bg-[#FAFAFA]/60 backdrop-blur-sm border-b border-transparent"
       }`}
     >
-      <nav className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <nav className="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
         {/* Brand */}
         <a
           href="#home"
-          className="flex items-center gap-2.5 group focus:outline-none"
+          className="flex items-center gap-2 sm:gap-2.5 group focus:outline-none flex-shrink-0"
         >
-          <span className="w-8 h-8 rounded-lg bg-slate-900 text-white font-mono text-xs font-semibold flex items-center justify-center tracking-tight group-hover:bg-blue-600 transition-colors">
+          <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-slate-900 text-white font-mono text-[11px] sm:text-xs font-semibold flex items-center justify-center tracking-tight group-hover:bg-blue-600 transition-colors flex-shrink-0">
             SK
           </span>
-          <span className="text-sm sm:text-base font-semibold tracking-tight text-slate-900">
+          <span className="text-xs sm:text-base font-semibold tracking-tight text-slate-900 whitespace-nowrap">
             Salim Khan
           </span>
         </a>
 
         {/* Navigation Links */}
-        <ul className="flex items-center gap-1 sm:gap-2">
+        <ul className="flex items-center gap-0.5 sm:gap-2">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <li key={item.id}>
                 <a
                   href={item.href}
-                  className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
+                  className={`px-2 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-sm font-medium whitespace-nowrap transition-colors ${
                     isActive
                       ? "bg-slate-900/5 text-slate-950"
                       : "text-slate-600 hover:text-slate-900 hover:bg-slate-900/[0.03]"

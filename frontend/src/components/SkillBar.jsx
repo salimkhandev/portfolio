@@ -102,7 +102,16 @@ const Skills = () => {
               <button
                 key={cat}
                 type="button"
-                onClick={() => setSelectedCategory(cat)}
+                onClick={() => {
+                  setSelectedCategory(cat);
+                  if (
+                    cat !== 'All' &&
+                    activeSkillName &&
+                    !skillsData.some((s) => s.name === activeSkillName && s.category === cat)
+                  ) {
+                    setActiveSkillName(null);
+                  }
+                }}
                 className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                   isSelected
                     ? 'bg-slate-900 text-white'

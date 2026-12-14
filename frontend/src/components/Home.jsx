@@ -146,13 +146,13 @@ const Home = () => {
                 />
               </div>
               <div className="pt-3 pb-1 px-1.5 flex items-center justify-between gap-2">
-                <div>
+                <div className="min-w-0">
                   <p className="text-sm font-semibold text-slate-900">Salim Khan</p>
-                  <p className="font-mono text-[11px] text-slate-500">
-                    TypeScript · Next.js · Node.js · Python
+                  <p className="font-mono text-[11px] text-slate-500 whitespace-nowrap truncate">
+                    TS · Next.js · Node.js · Python
                   </p>
                 </div>
-                <span className="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 font-mono text-[11px] font-medium text-slate-700">
+                <span className="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 font-mono text-[11px] font-medium text-slate-700 flex-shrink-0">
                   salimkhan.pro
                 </span>
               </div>

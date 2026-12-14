@@ -57,11 +57,19 @@ function FloatingChat() {
       }
     };
 
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape" && isOpen) {
+        setIsOpen(false);
+      }
+    };
+
     window.addEventListener("openChatTopic", handleOpenChatTopic);
+    window.addEventListener("keydown", handleKeyDown);
 
     return () => {
       window.removeEventListener("resize", handleResize);
       window.removeEventListener("openChatTopic", handleOpenChatTopic);
+      window.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "";
     };
   }, [isOpen]);
@@ -143,6 +151,16 @@ function FloatingChat() {
 
   return (
     <>
+      {/* Backdrop on desktop when open */}
+      {isOpen && !isMobile && (
+        <div
+          onClick={() => setIsOpen(false)}
+          className="fixed inset-0 bg-slate-950/20 backdrop-blur-[1px] transition-opacity"
+          style={{ zIndex: 9997 }}
+          aria-hidden="true"
+        />
+      )}
+
       {/* Chat Window */}
       <div 
         style={{
@@ -270,7 +288,7 @@ function FloatingChat() {
               }
             }}
             placeholder="Type a message..."
-            className="flex-1 max-h-32 min-h-[40px] p-2 bg-gray-100 border-transparent rounded-xl focus:ring-0 focus:border-transparent text-sm resize-none"
+            className="flex-1 max-h-32 min-h-[40px] p-2.5 bg-slate-100 border border-transparent focus:border-slate-300 focus:bg-white rounded-xl focus:outline-none text-sm resize-none transition-colors"
             rows={1}
           />
           

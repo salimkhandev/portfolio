@@ -6,10 +6,40 @@ import {
 } from "@fortawesome/free-brands-svg-icons";
 import { faEnvelope, faPhone } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const FloatingContact = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const panelRef = useRef(null);
+  const buttonRef = useRef(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleClickOutside = (e) => {
+      if (
+        panelRef.current &&
+        !panelRef.current.contains(e.target) &&
+        buttonRef.current &&
+        !buttonRef.current.contains(e.target)
+      ) {
+        setIsOpen(false);
+      }
+    };
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen]);
   const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
   const email = "salimkhandev@gmail.com"; // Your email address
@@ -33,7 +63,7 @@ const FloatingContact = () => {
     },
     {
       icon: faGithub,
-      href: "http://github.com/salimkhandev",
+      href: "https://github.com/salimkhandev",
       color: "hover:text-gray-400",
       label: "GitHub",
     },
@@ -55,6 +85,7 @@ const FloatingContact = () => {
     <div className="fixed inset-0 pointer-events-none z-40">
       {/* Floating Contact Button */}
       <button
+        ref={buttonRef}
         onClick={() => setIsOpen(!isOpen)}
         className="fixed bottom-4 left-4 md:bottom-6 md:left-6 pointer-events-auto w-11 h-11 bg-white/95 backdrop-blur-md border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-800 rounded-full shadow-lg transition-all duration-200 hover:scale-[1.03] focus:outline-none flex items-center justify-center group"
         aria-label={isOpen ? "Close contact options" : "Open contact options"}
@@ -82,6 +113,7 @@ const FloatingContact = () => {
       {/* Contact Options Panel */}
       {isOpen && (
         <div
+          ref={panelRef}
           className="fixed bottom-20 left-4 md:bottom-24 md:left-6 pointer-events-auto bg-white/95 backdrop-blur-md shadow-2xl rounded-2xl border border-gray-200 p-4 min-w-[200px]"
           style={{ zIndex: 8999 }}
         >
