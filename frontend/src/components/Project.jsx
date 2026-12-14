@@ -115,8 +115,6 @@ const Project = ({
 
   return (
     <div
-      data-aos="fade-up"
-      data-aos-delay={index * 100}
       className="group relative overflow-hidden rounded-2xl bg-white border border-gray-200 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.15)] hover:border-gray-300"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}

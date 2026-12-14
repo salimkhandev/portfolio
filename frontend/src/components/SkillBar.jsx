@@ -8,8 +8,6 @@ import {
   faCode, faDatabase, faMobileAlt, faServer, faShieldAlt, faBolt
 } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import AOS from "aos";
-import "aos/dist/aos.css";
 import { useEffect, useRef, useState } from "react";
 import { useSkills } from "../context/SkillsContext";
 
@@ -109,11 +107,6 @@ const Skills = () => {
   const tooltipRef = useRef(null);
 
   useEffect(() => {
-    AOS.init({
-      duration: 1000,
-      once: true,
-    });
-
     // Check if screen is mobile size
     const checkMobile = () => {
       setIsMobile(window.innerWidth < 768);
@@ -128,12 +121,6 @@ const Skills = () => {
     // Cleanup
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
-
-  useEffect(() => {
-    if (hoveredSkill) {
-      AOS.refresh();
-    }
-  }, [hoveredSkill]);
 
   // Close expanded skill when clicking outside
   useEffect(() => {
@@ -179,7 +166,7 @@ const Skills = () => {
         </div>
 
         <div className="container mx-auto px-3 sm:px-4 md:px-6 relative z-10">
-          <div className="text-center mb-3 sm:mb-6 md:mb-12" data-aos="fade-down">
+          <div className="text-center mb-3 sm:mb-6 md:mb-12">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black mb-1 sm:mb-2 md:mb-4">
               Technical Skills
             </h2>
@@ -202,8 +189,6 @@ const Skills = () => {
                   return (
                     <div
                       key={skill._id || index}
-                      data-aos="fade-up"
-                      data-aos-delay={index * 50}
                       className="skill-item flex flex-col items-center min-w-0 bg-white/40 hover:bg-white/80 backdrop-blur-md rounded-2xl p-4 sm:p-6 border border-gray-200/60 hover:border-blue-200 hover:shadow-xl transition-all duration-300 group cursor-pointer"
                       onClick={() => {
                         if (skill.topics?.length > 0) {

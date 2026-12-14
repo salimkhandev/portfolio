@@ -1,18 +1,8 @@
-import AOS from 'aos';
-import 'aos/dist/aos.css';
-import { useEffect } from 'react';
 import { useProjects } from '../context/ProjectsContext';
 import Project from "./Project";
 
 const Projects = () => {
   const { projects, loading, error } = useProjects();
-
-  useEffect(() => {
-    AOS.init({
-      duration: 1000,
-      once: true
-    });
-  }, []);
 
   return (
     <section
@@ -21,10 +11,7 @@ const Projects = () => {
     >
 
       <div className="container mx-auto px-2 sm:px-4 relative z-10">
-        <div
-          className="max-w-full sm:max-w-6xl mx-auto overflow-hidden"
-          data-aos="fade-up"
-        >
+        <div className="max-w-full sm:max-w-6xl mx-auto overflow-hidden">
           <h2 className="text-4xl md:text-5xl font-bold text-center p-8 text-black">
             Projects
           </h2>

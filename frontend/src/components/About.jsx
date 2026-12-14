@@ -1,17 +1,7 @@
-import AOS from "aos";
-import "aos/dist/aos.css"; // Import AOS styles
-import { useEffect } from "react";
 import "../App.css";
 import SkillBar from "../components/SkillBar";
 
 const About = () => {
-  useEffect(() => {
-    AOS.init({
-      duration: 1000,
-      once: true,
-    });
-  }, []);
-
   return (
     <section
       id="skills"
@@ -23,7 +13,6 @@ const About = () => {
           {/* About Section Header */}
           {/* <div className="text-center p-8">
             <h2
-              data-aos="fade-down"
               className="text-4xl md:text-5xl font-bold text-black"
             >
               About Me
@@ -34,7 +23,7 @@ const About = () => {
           <div className="p-2 sm:p-4 md:p-8 space-y-4 md:space-y-8 rounded-b-3xl">
 
             {/* Skills Section */}
-            <div data-aos="fade-up" className="space-y-2 md:space-y-6">
+            <div className="space-y-2 md:space-y-6">
               <div className="skill-bar -mb-8">
                 <SkillBar />
               </div>
