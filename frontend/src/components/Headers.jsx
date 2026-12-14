@@ -72,12 +72,9 @@ const Header = () => {
         {/* Brand */}
         <a
           href="#home"
-          className="flex items-center gap-2 sm:gap-2.5 group focus:outline-none flex-shrink-0"
+          className="flex items-center group focus:outline-none flex-shrink-0"
         >
-          <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-slate-900 text-white font-mono text-[11px] sm:text-xs font-semibold flex items-center justify-center tracking-tight group-hover:bg-blue-600 transition-colors flex-shrink-0">
-            SK
-          </span>
-          <span className="text-xs sm:text-base font-semibold tracking-tight text-slate-900 whitespace-nowrap">
+          <span className="text-sm sm:text-base font-semibold tracking-tight text-slate-900 group-hover:text-blue-600 transition-colors whitespace-nowrap">
             Salim Khan
           </span>
         </a>
