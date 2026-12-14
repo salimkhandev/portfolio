@@ -56,13 +56,13 @@ const FloatingContact = () => {
       {/* Floating Contact Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-4 left-4 md:bottom-6 md:left-6 pointer-events-auto w-12 h-12 md:w-14 md:h-14 bg-black/90 backdrop-blur-md border border-white/20 hover:bg-gray-900 text-white rounded-full shadow-2xl hover:shadow-blue-500/30 transition-all duration-300 hover:scale-105 focus:outline-none flex items-center justify-center group"
+        className="fixed bottom-4 left-4 md:bottom-6 md:left-6 pointer-events-auto w-11 h-11 bg-white/95 backdrop-blur-md border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-800 rounded-full shadow-lg transition-all duration-200 hover:scale-[1.03] focus:outline-none flex items-center justify-center group"
         aria-label={isOpen ? "Close contact options" : "Open contact options"}
         style={{ zIndex: 9000 }}
       >
         {isOpen ? (
           <svg
-            className="w-5 h-5 md:w-6 md:h-6"
+            className="w-5 h-5"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -75,7 +75,7 @@ const FloatingContact = () => {
             />
           </svg>
         ) : (
-          <FontAwesomeIcon icon={faPhone} className="w-5 h-5 md:w-6 md:h-6 group-hover:rotate-12 transition-transform duration-300" />
+          <FontAwesomeIcon icon={faPhone} className="w-4 h-4 text-slate-700 group-hover:text-slate-950 transition-colors" />
         )}
       </button>
 

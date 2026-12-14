@@ -8,12 +8,14 @@ const ProjectsContext = createContext();
 const PROJECTS = [
   {
     title: 'Documentra',
+    category: 'AI & SaaS',
+    featured: true,
     description:
-      'My personal project, in development for over a year. AI-powered document generation platform with a visual editor, streaming LLM integrations (OpenAI, Gemini), document export pipeline, and subscription payments.',
+      'Flagship AI-powered document generation platform in active development for over a year. Features a visual drag-and-drop editor, streaming LLM pipelines (OpenAI, Gemini), DOCX/PDF export, and subscription billing.',
     features: [
       'Visual drag-and-drop document editor (GrapesJS + Fabric.js)',
       'Streaming AI generation with OpenAI and Gemini',
-      'DOCX/PDF export pipeline and subscription payments',
+      'DOCX/PDF export pipeline and Paddle subscription payments',
     ],
     tools: ['Next.js', 'React', 'TypeScript', 'GrapesJS', 'Fabric.js', 'Node.js', 'MongoDB', 'OpenAI', 'Gemini', 'Paddle', 'Docker'],
     deployedUrl: 'https://documentra.app',
@@ -25,6 +27,8 @@ const PROJECTS = [
   },
   {
     title: 'Sniffle',
+    category: 'Developer Tools',
+    featured: true,
     description:
       'Local HTTP(S) traffic inspector built as a mitmproxy addon: live request/response viewing, request editing and replay, intercept mode, filtering, export to JSON/CSV/cURL, and an auto-launched browser workspace.',
     features: [
@@ -42,6 +46,8 @@ const PROJECTS = [
   },
   {
     title: 'Courses Management System',
+    category: 'Full-Stack Apps',
+    featured: true,
     description:
       'Platform to upload and manage courses, enroll students, and manage access for paying users.',
     features: [
@@ -58,6 +64,8 @@ const PROJECTS = [
   },
   {
     title: 'TuneFlow — A Modern Music App',
+    category: 'Full-Stack Apps',
+    featured: false,
     description:
       'Web-based music app built with Next.js and the Saavn API, delivered as an installable PWA.',
     features: [
@@ -74,6 +82,8 @@ const PROJECTS = [
   },
   {
     title: 'ZaiqaNow',
+    category: 'Full-Stack Apps',
+    featured: true,
     description:
       'Full-stack MERN restaurant food ordering system with customer ordering, staff order management, admin panel, Stripe payments, and a Gemini AI chatbot — built mobile-first.',
     features: [
@@ -91,6 +101,8 @@ const PROJECTS = [
   },
   {
     title: 'GHSS Luqman Banda Management System',
+    category: 'Client & Web',
+    featured: false,
     description:
       'Official management website for GHSS Luqman Banda, with Robot Framework/Selenium test automation coverage.',
     features: [
@@ -107,6 +119,8 @@ const PROJECTS = [
   },
   {
     title: 'ChattersSocket - Real-Time Chat App',
+    category: 'Full-Stack Apps',
+    featured: true,
     description:
       'Real-time chat application with socket-based messaging, private/group chats, and an installable PWA experience.',
     features: [
@@ -123,8 +137,10 @@ const PROJECTS = [
   },
   {
     title: 'Portfolio Website',
+    category: 'Client & Web',
+    featured: false,
     description:
-      'My personal portfolio website built with React, featuring dynamic skills/projects management and admin panel.',
+      'Personal portfolio website built with React, featuring dynamic skills/projects management and admin panel.',
     features: [
       'Dynamic skills and projects showcase',
       'Admin panel for content management',
@@ -139,6 +155,8 @@ const PROJECTS = [
   },
   {
     title: 'Background Remover',
+    category: 'AI & SaaS',
+    featured: false,
     description:
       'Web app that removes image backgrounds via the remove.bg API, with separate frontend and Node.js/Express backend handling uploads.',
     features: [
@@ -155,6 +173,8 @@ const PROJECTS = [
   },
   {
     title: 'Zakir Tahmeel — Delivery Order System',
+    category: 'Full-Stack Apps',
+    featured: true,
     description:
       'Logistics delivery order management and printing system with customer invoice views, QR generation, and admin user management.',
     features: [
@@ -172,6 +192,8 @@ const PROJECTS = [
   },
   {
     title: 'Fast.Taxi100',
+    category: 'Client & Web',
+    featured: false,
     description:
       'Official website for a motorcycle ride-hailing service.',
     features: ['Service showcase website'],
@@ -185,6 +207,8 @@ const PROJECTS = [
   },
   {
     title: 'Home Sofa',
+    category: 'Client & Web',
+    featured: false,
     description:
       'E-commerce site showcasing and selling physical shop materials.',
     features: ['Product showcase and sales'],
@@ -198,6 +222,8 @@ const PROJECTS = [
   },
   {
     title: 'Alamdar Online English Academy',
+    category: 'Client & Web',
+    featured: false,
     description: 'Website for an online English academy.',
     features: ['Academy showcase website'],
     tools: ['TypeScript', 'Next.js'],
@@ -210,6 +236,8 @@ const PROJECTS = [
   },
   {
     title: 'Al Imran Lab',
+    category: 'Client & Web',
+    featured: false,
     description: 'Lab test report management system.',
     features: ['Lab report management'],
     tools: ['JavaScript', 'Node.js'],
@@ -222,6 +250,8 @@ const PROJECTS = [
   },
   {
     title: 'Dr. Haider Ali Khan — Neurosurgeon',
+    category: 'Client & Web',
+    featured: false,
     description: 'Medical practice website.',
     features: ['Medical practice showcase'],
     tools: ['TypeScript', 'Next.js'],
@@ -234,6 +264,8 @@ const PROJECTS = [
   },
   {
     title: 'Dr. Javeed Khan',
+    category: 'Client & Web',
+    featured: false,
     description: 'Medical website.',
     features: ['Medical website'],
     tools: ['HTML', 'CSS', 'JavaScript'],
@@ -246,6 +278,8 @@ const PROJECTS = [
   },
   {
     title: 'Brave Tyres',
+    category: 'Client & Web',
+    featured: false,
     description: 'Business website.',
     features: ['Business showcase website'],
     tools: ['JavaScript'],
@@ -258,6 +292,8 @@ const PROJECTS = [
   },
   {
     title: 'Machine Learning',
+    category: 'Systems & Experiments',
+    featured: false,
     description: 'AI/ML, ANN and CNN experiments.',
     features: ['ANN/CNN model experiments'],
     tools: ['Python', 'Jupyter', 'TensorFlow/PyTorch'],
@@ -270,6 +306,8 @@ const PROJECTS = [
   },
   {
     title: 'Computer Graphics',
+    category: 'Systems & Experiments',
+    featured: false,
     description: 'OpenGL graphics projects and experiments.',
     features: ['OpenGL graphics experiments'],
     tools: ['C', 'OpenGL'],
@@ -282,6 +320,8 @@ const PROJECTS = [
   },
   {
     title: 'Travel Destinations',
+    category: 'Client & Web',
+    featured: false,
     description: 'App to search places and discover top attractions.',
     features: ['Place search and attraction discovery'],
     tools: ['TypeScript', 'Next.js'],
@@ -294,6 +334,8 @@ const PROJECTS = [
   },
   {
     title: 'ICP GPA Calculator',
+    category: 'Systems & Experiments',
+    featured: false,
     description: 'PWA for GPA calculation.',
     features: ['GPA calculation tool'],
     tools: ['JavaScript', 'PWA'],
@@ -306,6 +348,8 @@ const PROJECTS = [
   },
   {
     title: 'Snake Game Offline PWA',
+    category: 'Systems & Experiments',
+    featured: false,
     description: 'Offline-capable snake game PWA.',
     features: ['Offline play via service worker'],
     tools: ['HTML', 'CSS', 'JavaScript', 'Service Worker'],
@@ -318,6 +362,8 @@ const PROJECTS = [
   },
   {
     title: 'Python Selenium Learning',
+    category: 'Systems & Experiments',
+    featured: false,
     description: 'Web automation examples with Selenium and Python.',
     features: ['Web automation examples'],
     tools: ['Python', 'Selenium'],
@@ -330,6 +376,8 @@ const PROJECTS = [
   },
   {
     title: 'Stop & Wait Protocol',
+    category: 'Systems & Experiments',
+    featured: false,
     description: 'Python networking protocol implementation.',
     features: ['Stop-and-wait ARQ implementation'],
     tools: ['Python'],

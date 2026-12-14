@@ -164,14 +164,15 @@ function FloatingChat() {
         }}
       >
         {/* Header */}
-        <div className="flex items-center justify-between p-4 bg-black text-white">
+        <div className="flex items-center justify-between p-4 bg-slate-950 text-white border-b border-slate-800">
           <div className="flex items-center gap-3">
-            <img src={profilePic} alt="Salim Khan" className="w-10 h-10 rounded-full border-2 border-gray-600 object-cover" />
+            <img src={profilePic} alt="Salim Khan" className="w-9 h-9 rounded-full border border-slate-700 object-cover" />
             <div>
-              <h3 className="font-bold text-sm">Salim Khan&apos;s Assistant</h3>
+              <h3 className="font-semibold text-sm tracking-tight">Salim Khan&apos;s Assistant</h3>
+              <p className="font-mono text-[11px] text-slate-400">Ask about skills, architecture &amp; projects</p>
             </div>
           </div>
-          <button onClick={toggleChat} className="text-gray-300 hover:text-white p-2">
+          <button onClick={toggleChat} className="text-slate-400 hover:text-white p-2 rounded-lg hover:bg-white/10 transition-colors" aria-label="Close chat">
             <FontAwesomeIcon icon={faTimes} />
           </button>
         </div>
@@ -284,17 +285,20 @@ function FloatingChat() {
       </div>
 
       {/* Floating Action Button */}
-      <div
+      <button
+        type="button"
         onClick={toggleChat}
+        aria-label="Open AI Assistant"
         style={{
           zIndex: isOpen ? "0" : "9000",
           opacity: isOpen ? "0" : "1",
           pointerEvents: isOpen ? "none" : "auto",
         }}
-        className="fixed bottom-4 right-4 md:bottom-6 md:right-6 w-12 h-12 md:w-14 md:h-14 bg-black/90 backdrop-blur-md border border-white/20 text-white rounded-full shadow-2xl hover:shadow-blue-500/30 transition-all duration-300 hover:scale-105 flex items-center justify-center cursor-pointer group"
+        className="fixed bottom-4 right-4 md:bottom-6 md:right-6 h-11 px-3.5 md:px-4 bg-slate-900 hover:bg-slate-800 border border-slate-700/60 text-white rounded-full shadow-lg transition-all duration-200 hover:scale-[1.03] flex items-center gap-2 cursor-pointer group"
       >
-        <FontAwesomeIcon icon={faRobot} className="w-5 h-5 md:w-6 md:h-6 group-hover:rotate-12 transition-transform duration-300" />
-      </div>
+        <FontAwesomeIcon icon={faRobot} className="w-4 h-4 text-blue-400" />
+        <span className="text-xs font-medium tracking-tight hidden sm:inline">Ask AI</span>
+      </button>
     </>
   );
 }

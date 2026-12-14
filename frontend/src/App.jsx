@@ -3,13 +3,12 @@ import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 
 import About from "./components/About";
 import AdminPanel from "./components/AdminPanel";
-import CursorTrail from "./components/CursorTrail";
 import FloatingChat from "./components/FloatingChat";
 import FloatingContact from "./components/FloatingContact";
+import Footer from "./components/Footer";
 import Headers from "./components/Headers";
 import Home from "./components/Home";
 import Login from "./components/Login";
-
 import Projects from "./components/Projects";
 import ProtectedRoute from "./components/ProtectedRoute";
 import SplashScreen from "./components/SplashScreen";
@@ -22,50 +21,50 @@ function App() {
   const [showSplash, setShowSplash] = useState(false);
 
   useEffect(() => {
-    // Simulate a delay to hide the splash screen after 3 seconds
     const splashTimeout = setTimeout(() => {
       setShowSplash(false);
     }, 3000);
 
     return () => clearTimeout(splashTimeout);
   }, []);
+
   return (
     <AuthProvider>
       <ProjectsProvider>
         <SkillsProvider>
           <Router>
-            <div className="bg-dotted relative min-h-screen pb-20 md:pb-24">
+            <div className="bg-[#FAFAFA] text-slate-900 relative min-h-screen">
               {showSplash ? (
                 <SplashScreen />
               ) : (
-                <>
-                  <Routes>
-                    <Route path="/login" element={<Login />} />
-                    <Route
-                      path="/dashboard"
-                      element={
-                        <ProtectedRoute>
-                          <UnifiedDashboard />
-                        </ProtectedRoute>
-                      }
-                    />
-                    <Route path="/admin" element={<AdminPanel />} />
-                    <Route
-                      path="/"
-                      element={
-                        <>
-                          <Headers />
+                <Routes>
+                  <Route path="/login" element={<Login />} />
+                  <Route
+                    path="/dashboard"
+                    element={
+                      <ProtectedRoute>
+                        <UnifiedDashboard />
+                      </ProtectedRoute>
+                    }
+                  />
+                  <Route path="/admin" element={<AdminPanel />} />
+                  <Route
+                    path="/"
+                    element={
+                      <>
+                        <Headers />
+                        <main>
                           <Home />
                           <About />
                           <Projects />
-                          <CursorTrail />
-                          <FloatingChat />
-                          <FloatingContact />
-                        </>
-                      }
-                    />
-                  </Routes>
-                </>
+                        </main>
+                        <Footer />
+                        <FloatingChat />
+                        <FloatingContact />
+                      </>
+                    }
+                  />
+                </Routes>
               )}
             </div>
           </Router>
