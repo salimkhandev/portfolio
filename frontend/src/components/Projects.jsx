@@ -45,7 +45,7 @@ const Projects = () => {
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
               A curated selection of full-stack platforms, AI tooling, and client
-              deliverables—built for performance, maintainability, and real users.
+              deliverables, built for performance, maintainability, and real users.
             </p>
           </div>
 

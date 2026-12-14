@@ -6,7 +6,7 @@ const CAPABILITIES = [
     icon: HiCode,
     title: "Frontend & Interactive UI",
     description:
-      "Production interfaces in React, Next.js, and TypeScript—including complex canvas and drag-and-drop visual editors.",
+      "Production interfaces in React, Next.js, and TypeScript, including complex canvas and drag-and-drop visual editors.",
   },
   {
     icon: HiChip,

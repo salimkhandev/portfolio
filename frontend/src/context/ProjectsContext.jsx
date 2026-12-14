@@ -63,7 +63,7 @@ const PROJECTS = [
     cloudinaryThumbnailUrl: '',
   },
   {
-    title: 'TuneFlow — A Modern Music App',
+    title: 'TuneFlow: A Modern Music App',
     category: 'Full-Stack Apps',
     featured: false,
     description:
@@ -85,7 +85,7 @@ const PROJECTS = [
     category: 'Full-Stack Apps',
     featured: true,
     description:
-      'Full-stack MERN restaurant food ordering system with customer ordering, staff order management, admin panel, Stripe payments, and a Gemini AI chatbot — built mobile-first.',
+      'Full-stack MERN restaurant food ordering system with customer ordering, staff order management, admin panel, Stripe payments, and a Gemini AI chatbot, built mobile-first.',
     features: [
       'Customer ordering and staff management',
       'Stripe payments and Gemini AI chatbot',
@@ -172,7 +172,7 @@ const PROJECTS = [
     cloudinaryThumbnailUrl: '',
   },
   {
-    title: 'Zakir Tahmeel — Delivery Order System',
+    title: 'Zakir Tahmeel: Delivery Order System',
     category: 'Full-Stack Apps',
     featured: true,
     description:
@@ -249,7 +249,7 @@ const PROJECTS = [
     cloudinaryThumbnailUrl: '',
   },
   {
-    title: 'Dr. Haider Ali Khan — Neurosurgeon',
+    title: 'Dr. Haider Ali Khan (Neurosurgeon)',
     category: 'Client & Web',
     featured: false,
     description: 'Medical practice website.',

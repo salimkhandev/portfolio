@@ -49,7 +49,7 @@ const Home = () => {
 
             {/* Bio */}
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-              I&apos;m <span className="font-semibold text-slate-900">Salim Khan</span> — an
+              I&apos;m <span className="font-semibold text-slate-900">Salim Khan</span>, an
               experienced full-stack engineer focused on shipping production software
               end-to-end. From visual editors and streaming LLM pipelines in{" "}
               <span className="font-medium text-slate-800">Documentra</span> to local
@@ -141,7 +141,7 @@ const Home = () => {
               <div className="relative aspect-[4/4.2] rounded-xl overflow-hidden bg-slate-100">
                 <img
                   src="/image-prof-github.webp"
-                  alt="Salim Khan — Full Stack Software Engineer"
+                  alt="Salim Khan, Full Stack Software Engineer"
                   className="w-full h-full object-cover object-top"
                 />
               </div>

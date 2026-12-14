@@ -202,7 +202,7 @@ const Skills = () => {
               </div>
               <div>
                 <h4 className="text-sm font-semibold text-slate-900">
-                  {activeSkill.name} — Core Competencies
+                  {activeSkill.name}: Core Competencies
                 </h4>
                 <p className="text-xs text-slate-500">
                   Click any topic below to ask Salim&apos;s AI Assistant about it
