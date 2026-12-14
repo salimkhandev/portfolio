@@ -145,16 +145,16 @@ const Skills = () => {
                 }}
                 className={`group flex flex-col items-start p-3.5 rounded-xl border text-left transition-all duration-200 ${
                   isActive
-                    ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                    ? 'bg-white text-slate-950 border-blue-600 ring-2 ring-blue-600/15 shadow-sm'
                     : 'bg-[#FAFAFA] hover:bg-white text-slate-900 border-slate-200/90 hover:border-slate-300'
                 }`}
               >
                 <div className="w-full flex items-center justify-between mb-3">
                   <div
-                    className={`w-9 h-9 rounded-lg flex items-center justify-center ${
+                    className={`w-9 h-9 rounded-lg flex items-center justify-center border ${
                       isActive
-                        ? 'bg-white/10'
-                        : 'bg-white border border-slate-200/80'
+                        ? 'bg-blue-50/70 border-blue-200'
+                        : 'bg-white border-slate-200/80'
                     }`}
                   >
                     <SkillIcon skill={skill} />
@@ -162,7 +162,7 @@ const Skills = () => {
                   {hasTopics && (
                     <span
                       className={`text-xs ${
-                        isActive ? 'text-slate-300' : 'text-slate-400 group-hover:text-slate-600'
+                        isActive ? 'text-blue-600' : 'text-slate-400 group-hover:text-slate-600'
                       }`}
                     >
                       {isActive ? (
@@ -180,7 +180,7 @@ const Skills = () => {
                 {hasTopics && (
                   <span
                     className={`font-mono text-[11px] mt-0.5 ${
-                      isActive ? 'text-slate-300' : 'text-slate-500'
+                      isActive ? 'text-blue-600 font-medium' : 'text-slate-500'
                     }`}
                   >
                     {skill.topics.length} topics
