@@ -136,9 +136,9 @@ function FloatingChat() {
   const isMobile = windowSize.width < 480;
 
   const chatStyle = isMobile ? {
-    width: "100%", height: "100%", bottom: 0, right: 0, position: "fixed", borderRadius: 0
+    width: "100%", height: "100%", top: 0, bottom: 0, right: 0, position: "fixed", borderRadius: 0
   } : {
-    width: "700px", maxWidth: "calc(100vw - 40px)", height: "550px", maxHeight: "calc(100vh - 120px)", bottom: "90px", right: "20px", position: "fixed", borderRadius: "12px"
+    width: "min(560px, 100vw)", height: "100%", top: 0, bottom: 0, right: 0, position: "fixed", borderRadius: "16px 0 0 16px"
   };
 
   return (
@@ -147,13 +147,20 @@ function FloatingChat() {
       <div 
         style={{
           ...chatStyle,
-          display: isOpen ? "flex" : "none",
+          display: "flex",
           flexDirection: "column",
           backgroundColor: "#ffffff",
-          boxShadow: isMobile ? "none" : "0 10px 40px rgba(0,0,0,0.1)",
+          boxShadow: isMobile ? "none" : "-10px 0 40px rgba(0,0,0,0.12)",
           zIndex: 9998,
           border: isMobile ? 'none' : '1px solid #e5e7eb',
-          overflow: "hidden"
+          borderRight: "none",
+          overflow: "hidden",
+          transform: isOpen ? "translateX(0)" : "translateX(100%)",
+          transition: isOpen
+            ? "transform 500ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s"
+            : "transform 500ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s 500ms",
+          visibility: isOpen ? "visible" : "hidden",
+          pointerEvents: isOpen ? "auto" : "none"
         }}
       >
         {/* Header */}
@@ -280,8 +287,9 @@ function FloatingChat() {
       <div
         onClick={toggleChat}
         style={{
-          zIndex: isOpen && isMobile ? "0" : "9000",
-          opacity: isOpen && isMobile ? "0" : "1",
+          zIndex: isOpen ? "0" : "9000",
+          opacity: isOpen ? "0" : "1",
+          pointerEvents: isOpen ? "none" : "auto",
         }}
         className="fixed bottom-4 right-4 md:bottom-6 md:right-6 w-12 h-12 md:w-14 md:h-14 bg-black/90 backdrop-blur-md border border-white/20 text-white rounded-full shadow-2xl hover:shadow-blue-500/30 transition-all duration-300 hover:scale-105 flex items-center justify-center cursor-pointer group"
       >
