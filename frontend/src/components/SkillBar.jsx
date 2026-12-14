@@ -186,24 +186,25 @@ const Skills = () => {
             <div className="max-w-5xl mx-auto w-full p-4 sm:p-6 md:p-8 relative z-0">
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-6 md:gap-8 relative">
                 {skillsData.map((skill, index) => {
+                  const skillKey = skill._id || skill.name || index;
                   return (
                     <div
-                      key={skill._id || index}
+                      key={skillKey}
                       className="skill-item flex flex-col items-center min-w-0 bg-white/40 hover:bg-white/80 backdrop-blur-md rounded-2xl p-4 sm:p-6 border border-gray-200/60 hover:border-blue-200 hover:shadow-xl transition-all duration-300 group cursor-pointer"
                       onClick={() => {
                         if (skill.topics?.length > 0) {
-                          setExpandedSkill(expandedSkill === skill._id ? null : skill._id);
+                          setExpandedSkill(expandedSkill === skillKey ? null : skillKey);
                         }
                       }}
                       style={{
                         position: 'relative',
-                        zIndex: expandedSkill === skill._id ? 10000 : 'auto'
+                        zIndex: expandedSkill === skillKey ? 10000 : 'auto'
                       }}
                     >
                       {/* Icon and Button Container - static position */}
                       <div
                         className="relative w-full flex flex-col items-center"
-                        onMouseEnter={() => !isMobile && setHoveredSkill(skill._id)}
+                        onMouseEnter={() => !isMobile && setHoveredSkill(skillKey)}
                         onMouseLeave={() => !isMobile && setHoveredSkill(null)}
                       >
                         {/* Icon */}
@@ -221,12 +222,12 @@ const Skills = () => {
                           <button
                             onClick={(e) => {
                               e.stopPropagation();
-                              setExpandedSkill(expandedSkill === skill._id ? null : skill._id);
+                              setExpandedSkill(expandedSkill === skillKey ? null : skillKey);
                             }}
                             className="mt-1 w-6 h-6 sm:w-7 sm:h-7 bg-gray-100 group-hover:bg-blue-50 hover:!bg-blue-100 rounded-full flex items-center justify-center transition-all duration-300 border border-transparent group-hover:border-blue-200 text-gray-400 group-hover:text-blue-500"
-                            title={expandedSkill === skill._id ? "Hide topics" : "Show topics"}
+                            title={expandedSkill === skillKey ? "Hide topics" : "Show topics"}
                           >
-                            {expandedSkill === skill._id
+                            {expandedSkill === skillKey
                               ? <HiChevronUp className="text-current text-sm sm:text-base" />
                               : <HiChevronDown className="text-current text-sm sm:text-base" />
                             }
@@ -234,7 +235,7 @@ const Skills = () => {
                         )}
 
                         {/* Desktop tooltip - only shown on desktop when not expanded */}
-                        {!isMobile && hoveredSkill === skill._id && expandedSkill !== skill._id && (
+                        {!isMobile && hoveredSkill === skillKey && expandedSkill !== skillKey && (
                           <div
                             ref={tooltipRef}
                             className="absolute -top-20 left-1/2 transform -translate-x-1/2 w-48 bg-white/95 backdrop-blur-md text-black text-xs rounded-lg p-3 border border-gray-200 pointer-events-none"
@@ -255,7 +256,7 @@ const Skills = () => {
                       </div>
 
                       {/* Topics List - centered below each item */}
-                      {expandedSkill === skill._id && skill.topics?.length > 0 && (
+                      {expandedSkill === skillKey && skill.topics?.length > 0 && (
                         <div
                           className="absolute w-44 sm:w-72 md:w-80 px-2 pointer-events-auto transition-all duration-300 ease-out left-1/2 transform -translate-x-1/2"
                           style={{
