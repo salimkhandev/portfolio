@@ -1,94 +1,34 @@
 import PropTypes from 'prop-types';
-import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { createContext, useContext } from 'react';
 
 const SkillsContext = createContext();
 
-// Helper to ensure HTTPS in production
-const ensureHttps = (url) => {
-  if (typeof window !== 'undefined' && window.location.protocol === 'https:' && url.startsWith('http://')) {
-    return url.replace('http://', 'https://');
-  }
-  return url;
-};
-
-const BASE_URL = ensureHttps(import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000');
-const API_BASE_URL = BASE_URL.endsWith('/api') ? BASE_URL : `${BASE_URL}/api`;
+// Static skill data — replaces backend API fetch.
+// Fields match the backend schema consumed by SkillBar.jsx.
+const SKILLS = [
+  { name: 'JavaScript', order: 1, iconKey: 'faJs', iconColor: '#F7DF1E', topics: ['ES6+', 'Promises/Async', 'DOM Manipulation', 'Closures', 'Event Loop', 'Prototypes'] },
+  { name: 'TypeScript', order: 2, iconKey: 'faJs', iconColor: '#3178C6', topics: ['Interfaces', 'Generics', 'Type Inference'] },
+  { name: 'React.js', order: 3, iconKey: 'faReact', iconColor: '#61DAFB', topics: ['Hooks', 'Context API', 'Component Lifecycle'] },
+  { name: 'Next.js', order: 4, iconKey: 'faCode', iconColor: '#0ea5e9', topics: ['SSR', 'SSG', 'App Router'] },
+  { name: 'Angular.js', order: 5, iconKey: 'faAngular', iconColor: '#DD0031', topics: ['Components', 'Services', 'RxJS'] },
+  { name: 'Node.js', order: 6, iconKey: 'faNodeJs', iconColor: '#339933', topics: ['Express', 'REST APIs', 'Middleware'] },
+  { name: 'MongoDB', order: 7, iconKey: 'faDatabase', iconColor: '#47A248', topics: ['Aggregation', 'Indexing', 'Mongoose'] },
+  { name: 'PostgreSQL', order: 8, iconKey: 'faServer', iconColor: '#336791', topics: ['SQL Queries', 'Joins', 'Indexing'] },
+  { name: 'Redis', order: 9, iconKey: 'faBolt', iconColor: '#DC382D', topics: ['Caching', 'Pub/Sub', 'Data Structures'] },
+  { name: 'Docker', order: 10, iconKey: 'faDocker', iconColor: '#2496ED', topics: ['Containers', 'Docker Compose', 'Images'] },
+  { name: 'PWA', order: 11, iconKey: 'faMobileAlt', iconColor: '#8b5cf6', topics: ['Service Workers', 'Web Manifest', 'Push Notifications'] },
+];
 
 export const SkillsProvider = ({ children }) => {
-  const [skills, setSkills] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  // Fetch skills from backend
-  const fetchSkills = useCallback(async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      
-      let response = await fetch(`${API_BASE_URL}/skills`);
-      
-      if (!response.ok && response.status === 404) {
-        const alternativeUrl = BASE_URL.endsWith('/api') 
-          ? BASE_URL.replace('/api', '') 
-          : BASE_URL;
-        response = await fetch(`${alternativeUrl}/skills`);
-      }
-      
-      if (!response.ok) {
-        throw new Error(`Failed to fetch skills: ${response.status} ${response.statusText}`);
-      }
-      
-      const data = await response.json();
-      
-      if (data.success && data.skills) {
-        setSkills(data.skills);
-      } else {
-        throw new Error(data.message || 'Failed to fetch skills');
-      }
-    } catch (err) {
-      console.error('Error fetching skills:', err);
-      setError(err.message);
-      setSkills([]);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    fetchSkills();
-  }, [fetchSkills]);
-
-  const getSkillById = useCallback(async (id) => {
-    try {
-      const response = await fetch(`${API_BASE_URL}/skills/${id}`);
-      
-      if (!response.ok) {
-        throw new Error(`Failed to fetch skill: ${response.statusText}`);
-      }
-      
-      const data = await response.json();
-      
-      if (data.success && data.skill) {
-        return data.skill;
-      } else {
-        throw new Error(data.message || 'Skill not found');
-      }
-    } catch (err) {
-      console.error('Error fetching skill:', err);
-      throw err;
-    }
-  }, []);
-
-  const refreshSkills = useCallback(() => {
-    fetchSkills();
-  }, [fetchSkills]);
+  const getSkillById = (id) =>
+    Promise.resolve(SKILLS.find((s) => String(s._id) === String(id)) || null);
 
   const value = {
-    skills,
-    loading,
-    error,
+    skills: SKILLS,
+    loading: false,
+    error: null,
     getSkillById,
-    refreshSkills,
+    refreshSkills: () => {},
   };
 
   return (
@@ -104,11 +44,11 @@ SkillsProvider.propTypes = {
 
 export const useSkills = () => {
   const context = useContext(SkillsContext);
-  
+
   if (!context) {
     throw new Error('useSkills must be used within a SkillsProvider');
   }
-  
+
   return context;
 };
 
